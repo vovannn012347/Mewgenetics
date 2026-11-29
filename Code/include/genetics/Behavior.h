@@ -18,7 +18,9 @@ struct GrantRequest {
     std::string normalPool;                    // collar/class pool for this grant ("" = gene pools only)
     bool isStatic = false;                     // static grants bypass the behavior genes
     std::string staticId;
-    std::set<std::string> exclude;             // ids the cat already has (don't offer duplicates)
+    std::set<std::string> exclude;             // ids not to pick. Duplicates of owned abilities are allowed
+                                               // (cfg.allowDuplicateGrants); PickGrantChoices adds earlier
+                                               // choices here so one offering stays distinct.
     std::map<std::string, double> poolWeight;  // furniture ...FavorClass: extra weight per pool
 };
 
@@ -27,13 +29,15 @@ struct GrantRequest {
 std::string PickGrant(const Genome& g, const GrantRequest& req, const GameData& data,
                       const Config& cfg, Rng& rng);
 
-// Several distinct picks (e.g. a level-up offering 3 choices).
+// Several distinct picks (e.g. a level-up offering 3 choices). Choices differ from each other,
+// but may repeat abilities the cat already has.
 std::vector<std::string> PickGrantChoices(const Genome& g, GrantRequest req, int count, const GameData& data,
                                           const Config& cfg, Rng& rng);
 
 // Random activation of a not-yet-active gene (in-house stimulation, birth activation).
 // Pool by length (+ furniture FavorClass), then the grant logic above restricted to genes the cat carries
-// in non-active loci. Returns the chosen id ("" if none) and the locus that carries it.
+// in non-active loci. An id already shown in another slot can be activated again unless
+// cfg.allowDuplicateGrants is false. Returns the chosen id ("" if none) and the locus that carries it.
 std::string PickRandomActivation(const Genome& g, Brain cat, const std::map<std::string, double>& poolWeight,
                                  const GameData& data, const Config& cfg, Rng& rng, int* locusOut);
 

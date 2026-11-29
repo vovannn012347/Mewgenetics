@@ -38,6 +38,11 @@ struct Config {
     };
     double attractionThreshold = 0.5;     // attracted to a gender if its attraction value >= this
 
+    // ----- grants -----
+    // Grants and random activation may offer an ability the cat already has (some abilities are
+    // one-use, so a second copy is meaningful). Choices inside one offering are still distinct.
+    bool allowDuplicateGrants = true;
+
     // ----- symmetry -----
     // symmetric if resolved(part) + resolved(general) > 0
 

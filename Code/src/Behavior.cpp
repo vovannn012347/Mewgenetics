@@ -85,10 +85,12 @@ std::vector<std::string> PickGrantChoices(const Genome& g, GrantRequest req, int
 std::string PickRandomActivation(const Genome& g, Brain cat, const std::map<std::string, double>& poolWeight,
                                  const GameData& data, const Config& cfg, Rng& rng, int* locusOut) {
     const BrainCategory& c = g.cat(cat);
-    // Candidate alleles: in loci that don't drive a slot yet, not already shown in another slot.
+    // Candidate alleles: in loci that don't drive a slot yet. Ids already shown in another slot are
+    // skipped only when duplicates are disabled (one-use abilities make a second copy worthwhile).
     std::set<std::string> shown;
-    for (int li : c.active)
-        if (li >= 0 && li < static_cast<int>(c.loci.size())) { shown.insert(c.loci[li].a.id); shown.insert(c.loci[li].b.id); }
+    if (!cfg.allowDuplicateGrants)
+        for (int li : c.active)
+            if (li >= 0 && li < static_cast<int>(c.loci.size())) { shown.insert(c.loci[li].a.id); shown.insert(c.loci[li].b.id); }
 
     std::map<std::string, std::vector<std::pair<int, IdAllele>>> byPool;   // pool -> (locus, allele)
     std::map<std::string, PoolLength> lengths;

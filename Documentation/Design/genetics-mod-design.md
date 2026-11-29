@@ -360,6 +360,7 @@ Cats in the **outside room** roll daily, using the outside room's (hidden) stats
 - **Drift (BD):** after the pick, chance to swap the picked ability for another from **that ability's pool**.
 - Order: BV picks the pool → the roll (weighted by GB) → BD may swap.
 - Applies to abilities, passives and disorders whenever they are picked at random or granted by an event (unless the grant is static), and to random activation.
+- **Duplicates are allowed** ✅: a grant or random activation may offer an ability the cat already has, since some abilities are one-use and a second copy is worth having. Only the choices inside one offering (e.g. the 3 level-up options) are kept distinct from each other. Configurable (`allowDuplicateGrants`, default on).
 - After the final pick, the gene-writing rules above run.
 
 ## Back-filling existing cats ✅ (post-hoc wave collapse)
