@@ -1,0 +1,78 @@
+# address	name	comment
+# Hand-verified names for Mewgenics.exe (Ghidra image base 0x140000000). RVA = address - 0x140000000.
+# Build: exe SHA-256 C3A41E436A93FA58CD386EC46DAD5C2A6F21A583D33C3A57A15A2604C726439E (re-verify after game updates).
+#
+# ---- strings / containers (MSVC std::string = GameString, 0x20 bytes) ----
+0x140052080	GameString_Assign	(str, const char* data, size_t len)
+0x140052410	GameString_CopyConstruct	(dst, src) -> dst
+0x140052730	GameString_Destroy	(str)
+0x1400526f0	GameString_FreeHeap	(str, ptr, capacity): frees the heap buffer of a long string
+0x140052aa0	GameString_FromCString	(dst, const char*)
+0x140052a80	GameString_FromChars	(dst, const char*, len)
+0x14004b070	StringVector_PushBack	(vector<GameString>*, GameString*)
+0x14004c5a0	StringVector_InsertRealloc	(vector*, where, const GameString*): push_back slow path
+0x140049d80	StringVector_Contains	(vector<GameString>*, const GameString*) -> bool
+0x1400aa920	StringVector_PickRandom	(out, vector<GameString>*, rngState) -> out: uniform random element ("None" if empty is handled by callers)
+# ---- RNG (xoshiro256**-style, state = 4 x u64; global state at TLS+0x178) ----
+0x140158b80	Rng_NextDouble	(double scale, u64 state[4]) -> uniform [0, scale)
+0x14094b1f0	Rng_Chance	(double p, state) -> bool
+0x14094afe0	Rng_RangeInt	(int lo, int hi, state) -> int in [lo, hi)
+# ---- GON data tree (game data root = *(void**)0x1413be710) ----
+0x14093eb10	Gon_GetChild	(node, const GameString* key) -> child node. Node: +0x38/+0x40 children vector (stride 0xB0), +0x68 string value, +0xA8 type
+0x14093caa0	Gon_ToString	(node, GameString* out) -> out
+0x14094bbb0	Gon_PickRandomChild	(listNode, rngState) -> random element of a GON list
+0x1407b6030	GameData_GetClassAbilityPool	(dataRoot, GameString className) -> unlocked ability_pool node (by value wrapper of 0x1407b60d0)
+0x1407b60d0	GameData_GetClassAbilityPool_Impl	(dataRoot, GameString* className): cached at dataRoot+0x14F0, filters by unlocks, Jester special case
+0x1407b6080	GameData_GetClassPassivePool	(dataRoot, GameString className) -> unlocked passive_pool node (wrapper of 0x1407b6c00)
+0x1407b6c00	GameData_GetClassPassivePool_Impl	(dataRoot, GameString* className): cached at dataRoot+0x1530
+0x1407b9dd0	GameData_GetBodyPartDef	(dataRoot, u64 key = (partId << 32) | partType) -> part definition node. partType 10 = fur/texture
+0x140231df0	Unlocks_IsAbilityUnlocked	(save+0x38, GameString* id) -> bool
+0x140231eb0	Unlocks_IsPassiveUnlocked	(save+0x38, GameString* id) -> bool
+0x140947090	Ability_GetBaseName	(out, GameString* id, int mode) -> out: strips the upgrade-level suffix (e.g. "Cleave2" -> "Cleave")
+0x1407aee60	Ability_SameBaseName	(GameString* a, GameString* b) -> bool: compares base names, ignoring upgrade level
+# ---- CatData creation and breeding ----
+0x14005d660	CatData_Construct	(CatData*): constructor for a zeroed 0xC58-byte block
+0x1400d6980	CatDatabase_GetCat	(db, u64 catId) -> CatData*
+0x1400d7ce0	CatDatabase_CreateKitten	(db, u64 parentAId, u64 parentBId, RoomEffects* effects) -> CatData*: new id, inbreeding from pedigree, CatData_Breed, birthday = current day, insert in db
+0x14076fbd0	Pedigree_AddBirthAndGetInbreeding	(pedigree = db+0x38, u64 childId, parentA, parentB) -> double inbreeding coefficient
+0x140775020	DebugBreedCallback	(ctx): breeds two selected cats with no room effects and backdates the birthday by 10 days (UI/debug callback; exact trigger unknown)
+0x1400a7f00	CatData_Breed	(child, parentA, parentB, double inbreeding, RoomEffects* effects): the whole vanilla inheritance. Mom = parent with sex != 0. See Documentation/ReverseEngineering/breeding.md
+0x1401b3f10	RoomEffects_AccumulateModifier	(RoomEffect* e, uint modifierIndex, double* inOut): adds one furniture stat ({name,value}) to breeding/house modifier N (0..0x26). Index table in breeding.md
+0x1400b6a90	CatData_InitRandom	(cat, unused, int, bool): seed, stats = 5 then CatStats_Mutate, DefaultMove/BasicMelee, Colorless ability_pool roll, copies abilities to birthAbilities
+0x1400b4d20	CatStats_Mutate	(int stats[7], ...) glaiel::CatStats::mutate (assert string)
+0x1400a6f60	Breed_InheritStat	(int* childStat, int* momStat, int* dadStat, double wMom, double wDad, double wBest): picks one parent's value; wBest goes to the higher parent
+0x1400a6d80	Breed_InheritBodyPart	(childPart, momPart, dadPart, ..., double mutationBias, double ...): one body-part group
+0x1400a6be0	BodyPart_IsBirthDefectFur	(uint furId) -> bool: fur definition has tag "birth_defect"
+0x1400a7040	Breed_PickParentAbility	(GameString* out, CatData* parent) -> out: random non-"None" active ability (base name), "None" if the parent has none
+0x1400a7370	Breed_PickParentPassive	(GameString* out, CatData* parent) -> out: random passive from slots 0-1, skips "SkillShare"
+0x1400a7690	Breed_PickParentDisorder	(GameString* out, CatData* parent) -> out: random disorder from slots 2-3
+0x1400a7940	Cat_HasClassAbility	(CatData*) -> bool: any active ability whose meta.class is not "Colorless"
+0x1400a7bc0	Cat_HasClassPassive	(CatData*) -> bool: any passive (slots 0-1) whose meta.class is not "Colorless"
+0x1400a7db0	Breed_PickInheritedAbility	(GameString* out, mom, dad, double wMom, double wDad, double favorClass): chooses the parent (favorClass prefers the one with a class ability), then Breed_PickParentAbility
+0x140736f90	CatVoice_Randomize	(CatAppearance* at cat+0x60, int sex): uses voice_pitch_range_low/high
+0x140738500	CatAppearance_Rebuild	(CatAppearance* at cat+0x60): recomputes head placements etc. after parts change
+0x1400cbb50	Cat_ApplyTaggedMutation	(cat, bool, GameString* tag, std::function*): breed calls it with tag "birth_defect" (1 or 2 times by inbreeding)
+# ---- abilities / passives / disorders on a cat ----
+0x1400c25a0	Cat_AddAbility	(cat, GameString* name, bool allowDuplicate) -> bool: first "None" slot of abilities[4]; consumes name; duplicate check by base name unless allowDuplicate
+0x1400c3160	Cat_SetPassiveSlot	(cat, GameString* name, int slot, int level): slots 0-1 passives, 2-3 disorders; consumes name
+0x1400c2d20	Cat_AddDisorder	(cat, GameString* name, unused, bool allowDuplicate, bool replaceIfFull) -> bool: first empty disorder slot (2-3), else random slot if replaceIfFull
+0x1400c26b0	Cat_AddRandomAbilityFromPool	(cat, GonNode* pool) -> bool
+0x1400c2a50	Cat_AddRandomPassiveFromPool	(cat, GonNode* pool) -> bool
+0x1400c2e90	Cat_AddRandomDisorderFromPool	(cat, GonNode* pool) -> bool: breed uses data "birth_defects"
+0x1400c4720	Cat_UpgradePassive	(cat, int passiveSlot, ...): level +1 for passive slot 0/1 (+0x930 + slot*0x28)
+0x1400c4610	Cat_UpgradeAbility	(cat, int slot) -> bool: replaces abilities[slot] with its upgraded id (0x1407ad120)
+0x1400bba30	CatData_SetClass	(cat, GameString* className, bool rollKit, ...): sets className at +0xC10, move_pool -> +0x7D0, attack_pool -> +0x7F0, starter_abilities / ability_pool / passive_pool rolls, 50% upgrades per slot
+0x1400d1ba0	LevelUp_GetClassForLevelUp	(cat, GameString* out): applies LevelUpClassOverride / MulticlassLevelUp / all_cats_are_jester
+# ---- level-up screen ----
+0x140377af0	LevelUp_BuildCandidatePools	(LevelUpState*, ...): fills the candidate lists (state+0x138/0x168/0x198/0x1C8/0x1F8/0x228/0x2B8/0x2E8) from class, Colorless and tutorial pools
+0x140379190	LevelUp_AddActivePoolCandidates	(?, CandidateList*, GameString poolName, GonNode* pool): appends unlocked ability ids, records the pool name
+0x140379300	LevelUp_AddPassivePoolCandidates	(?, CandidateList*, GameString poolName, GonNode* pool): appends unlocked passive ids
+0x14037bd60	LevelUp_GetExcludedAbilities	(LevelUpState*, vector<GameString>* out): base names of the cat's 4 abilities + ids already offered (state+0x360). This is the "no duplicates" rule
+0x14037c1b0	LevelUp_PickAbilityChoice	(LevelUpState*, Choice* out, CandidateList*): filters out excluded ids (and, with chance state+0xF0, recently seen ones at state+0x258), then picks one
+0x14037f860	LevelUp_MakeChoice	(LevelUpState*, Choice* out, int choiceType, ...): builds one card (active / passive / stat / upgrade / Jester / Sunburn ...)
+0x140380b50	LevelUp_MakeStatChoice	(LevelUpState*, Choice*): LEVELUP_CHOICE_STATS_*
+0x140383880	LevelUp_RollChoices	(LevelUpState*, ...): rolls the whole set of cards (LEVELUP_PROMPT_*)
+0x140383410	LevelUp_OnRerollPressed	(LevelUpState*): decrements rerolls (state+0xE4) and rerolls
+0x1403796c0	LevelUpPane_Init	(...): builds the level-up pane UI (UpgradeLevelUpClassActives/Passives, AddLevelUpRerolls ...)
+# ---- strays ----
+0x1400a9740	Stray_Generate	(?, ...): stray / special stray cats (data/special_strays.gon), also reads room modifiers

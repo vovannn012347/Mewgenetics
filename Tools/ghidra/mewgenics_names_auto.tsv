@@ -1,0 +1,157 @@
+# address	name	comment
+# AUTO-GENERATED from __FUNCSIG__ assert strings embedded in the function bodies.
+# Only names that occur in exactly one function are listed. An assert can come from an inlined
+# callee, so treat these as strong hints, not facts. Hand-verified names live in mewgenics_names.tsv.
+0x14002b360	glaiel::Ability::refresh_data	from assert string in Ability.cpp; may be an inlined callee
+0x140032050	glaiel::Ability::trigger	from assert string; may be an inlined callee
+0x140099f60	glaiel::Freeze::late_update	from assert string in BasicStatuses.cpp; may be an inlined callee
+0x14009a7f0	glaiel::Petrify::late_update	from assert string in BasicStatuses.cpp; may be an inlined callee
+0x1400b64b0	glaiel::CatStats::get_stat	from assert string in CatData.cpp; may be an inlined callee
+0x1400dd780	glaiel::CatSelector::init	from assert string in CatSelector.cpp; may be an inlined callee
+0x1400f6830	glaiel::Character::init	from assert string in Character.cpp; may be an inlined callee
+0x140102a60	glaiel::Character::deval	from assert string in Character.cpp; may be an inlined callee
+0x140109fa0	glaiel::Character::BeginTurn	from assert string in Character.cpp; may be an inlined callee
+0x14010b250	glaiel::Character::EndTurn	from assert string in Character.cpp; may be an inlined callee
+0x1401183e0	glaiel::Character::FindAbility	from assert string; may be an inlined callee
+0x140134400	glaiel::Brain::LoadDecisionWeights	from assert string in Brain.cpp; may be an inlined callee
+0x140134520	glaiel::Brain::LoadMoveWeights	from assert string in Brain.cpp; may be an inlined callee
+0x140191e60	glaiel::SwfColliders::init	from assert string in SwfColliders.cpp; may be an inlined callee
+0x1401a6e40	glaiel::FurnitureGridIcons::update_icons	from assert string in FurnitureBuildingUI.cpp; may be an inlined callee
+0x1401adca0	glaiel::FurnitureEditor::init	from assert string in FurnitureEditor.cpp; may be an inlined callee
+0x1401c2d50	glaiel::GlobalProgressionData::TriggerNPCUnlockSequence	from assert string in GlobalProgressionData.cpp; may be an inlined callee
+0x1401c32f0	glaiel::GlobalProgressionData::ResetNPCUnlockSequence	from assert string in GlobalProgressionData.cpp; may be an inlined callee
+0x1401c5fc0	glaiel::GlobalProgressionData::BeatHouseBoss	from assert string in GlobalProgressionData.cpp; may be an inlined callee
+0x14021bff0	glaiel::MapScreen::generate_map	from assert string in MapGeneration.cpp; may be an inlined callee
+0x14021ce10	glaiel::MapScreen::try_generate_map	from assert string in MapGeneration.cpp; may be an inlined callee
+0x14021e590	glaiel::MapScreen::generate_auto_connections	from assert string in MapGeneration.cpp; may be an inlined callee
+0x14021f270	glaiel::MapScreen::generate_bonus_nodes	from assert string in MapGeneration.cpp; may be an inlined callee
+0x140224c10	glaiel::MapNode::str_to_type	from assert string in MapNode.cpp; may be an inlined callee
+0x140227380	glaiel::MapNode::load_connections	from assert string in MapNode.cpp; may be an inlined callee
+0x140229260	glaiel::SQLSaveFile::LoadDataFromTable	from assert string; may be an inlined callee
+0x14022f5f0	glaiel::MewSaveFile::Load	from assert string in MewSaveFile.cpp; may be an inlined callee
+0x14023e9d0	glaiel::MewsicController::init	from assert string; may be an inlined callee
+0x140242f40	glaiel::MewsicController::NextRadioSong	from assert string in MewsicController.cpp; may be an inlined callee
+0x140269880	glaiel::uniform_oval	from assert string in MusicVisualizer.cpp; may be an inlined callee
+0x140269db0	glaiel::make_looping	from assert string in MusicVisualizer.cpp; may be an inlined callee
+0x1402738f0	glaiel::NPC::string_to_npc	from assert string in NPCFavor.cpp; may be an inlined callee
+0x1402bafe0	glaiel::DamageInstance::DecodeStatusApplication	from assert string in DamageInstance.cpp; may be an inlined callee
+0x1402d2b90	glaiel::BounceDashAbility::get_ability_bonkpath	from assert string in DashAttackAbility.cpp; may be an inlined callee
+0x1402dc2d0	glaiel::str_to_element	from assert string in Elements.cpp; may be an inlined callee
+0x1402e0920	glaiel::Inventory::insert_item	from assert string in Inventory.cpp; may be an inlined callee
+0x1402e5d50	glaiel::Faction::StrToFaction	from assert string in Faction.cpp; may be an inlined callee
+0x1402e8230	glaiel::FurnitureGrid::init	from assert string in FurnitureGrid.cpp; may be an inlined callee
+0x140359f30	glaiel::Level::init	from assert string; may be an inlined callee
+0x14038c580	glaiel::MapScreen::init	from assert string in MapScreen.cpp; may be an inlined callee
+0x1403929c0	glaiel::MapScreen::TickNemesis	from assert string in MapScreen.cpp; may be an inlined callee
+0x140394d60	glaiel::MapScreen::select_boss_level	from assert string; may be an inlined callee
+0x140395d10	glaiel::MapScreen::select_event	from assert string; may be an inlined callee
+0x1403a5fc0	glaiel::MewDirector::init	from assert string in MewDirector.cpp; may be an inlined callee
+0x1403b18f0	glaiel::MewDirector::DebugGenAdventureCats	from assert string in MewDirector.cpp; may be an inlined callee
+0x1403c8310	glaiel::Inventory::init	from assert string in Inventory.cpp; may be an inlined callee
+0x1403c89e0	glaiel::HouseInventory::init	from assert string in HouseInventory.cpp; may be an inlined callee
+0x1403d49a0	glaiel::attach_brain	from assert string in ConstructionHelpers.cpp; may be an inlined callee
+0x140491ae0	glaiel::get_status_type	from assert string in ConstructionHelpers.cpp; may be an inlined callee
+0x140491d40	glaiel::get_status_stackmode	from assert string in ConstructionHelpers.cpp; may be an inlined callee
+0x140492040	glaiel::get_status_value	from assert string in ConstructionHelpers.cpp; may be an inlined callee
+0x1404922b0	glaiel::get_status_flags	from assert string in ConstructionHelpers.cpp; may be an inlined callee
+0x140492500	glaiel::get_status_icon	from assert string in ConstructionHelpers.cpp; may be an inlined callee
+0x1404927b0	glaiel::OnStatusAppliedToDamageInstance	from assert string in ConstructionHelpers.cpp; may be an inlined callee
+0x140492a30	glaiel::OnStatusAppliedToTile	from assert string in ConstructionHelpers.cpp; may be an inlined callee
+0x140492ca0	glaiel::OnStatusKilledCharacter	from assert string in ConstructionHelpers.cpp; may be an inlined callee
+0x140492f20	glaiel::OnStatusDamageReport	from assert string in ConstructionHelpers.cpp; may be an inlined callee
+0x140501a00	glaiel::IsHitEffect	from assert string in ConstructionHelpers.cpp; may be an inlined callee
+0x140501c60	glaiel::SpawnTile	from assert string in ConstructionHelpers.cpp; may be an inlined callee
+0x140502a40	glaiel::CreateInstantiatableInCombatObject	from assert string in ConstructionHelpers.cpp; may be an inlined callee
+0x140735980	glaiel::StringToCatPartID	from assert string in CatArt.cpp; may be an inlined callee
+0x140739ab0	glaiel::CatParts::load_faces	from assert string in CatArt.cpp; may be an inlined callee
+0x14073bd90	glaiel::CatParts::init	from assert string in CatArt.cpp; may be an inlined callee
+0x140745250	glaiel::MewApplication::OnLoad	from assert string in App.cpp; may be an inlined callee
+0x140757b70	glaiel::Cursor::init	from assert string in Cursor.cpp; may be an inlined callee
+0x140764f90	glaiel::Passive::init	from assert string in Passive.cpp; may be an inlined callee
+0x140770e10	glaiel::Pedigree::LoadFromFile	from assert string in Pedigree.cpp; may be an inlined callee
+0x1407917d0	glaiel::Shadow::init	from assert string in Shadow.cpp; may be an inlined callee
+0x140791e00	glaiel::Shop::init	from assert string; may be an inlined callee
+0x140797dc0	glaiel::Shop::ObtainItem	from assert string; may be an inlined callee
+0x1407a86c0	glaiel::SpawnDatabase::BuildItemPool	from assert string in SpawnDatabase.cpp; may be an inlined callee
+0x1407a99b0	glaiel::SpawnDatabase::CreateAbility	from assert string; may be an inlined callee
+0x14082bc20	glaiel::str_to_tacticslayer	from assert string in TacticsLayer.cpp; may be an inlined callee
+0x1408ab000	glaiel::TacticsGrid::advanced_pathfind	from assert string in TacticsGrid.cpp; may be an inlined callee
+0x1408c7b20	glaiel::ToolTip::TooltipBox::autoscale_bg	from assert string in ToolTip.cpp; may be an inlined callee
+0x1408cabe0	glaiel::ToolTip::init	from assert string in ToolTip.cpp; may be an inlined callee
+0x1408d7c80	glaiel::Trap::init	from assert string in Trap.cpp; may be an inlined callee
+0x1408deb80	glaiel::TurnControl::str_to_spawnin	from assert string in TurnControl.cpp; may be an inlined callee
+0x1408eae10	glaiel::NPCDialogController::BeginSequencePiece	from assert string; may be an inlined callee
+0x1408f5eb0	glaiel::VirtualCharacter::deval	from assert string in VirtualCharacter.cpp; may be an inlined callee
+0x1408f68a0	glaiel::GeminiTwin::OnInit	from assert string in VisualPassives.cpp; may be an inlined callee
+0x140947bd0	process_gon_variants	from assert string in util.cpp; may be an inlined callee
+0x14094ccc0	GonErrCallback	from assert string in debug.cpp; may be an inlined callee
+0x14094cdd0	on_write_crashlog	from assert string in debug.cpp; may be an inlined callee
+0x140951e80	glaiel::AudioCore::LoadSoundEffectSet	from assert string in Audio.cpp; may be an inlined callee
+0x14095c840	glaiel::StringsDatabase::set_language	from assert string in Localization.cpp; may be an inlined callee
+0x140961500	glaiel::LinearAllocator::alloc	from assert string in LinearAllocator.cpp; may be an inlined callee
+0x140969470	glaiel::SoundData::load	from assert string in SoundEffect.cpp; may be an inlined callee
+0x140969e50	glaiel::SoundData::GetStereoSamplesRange	from assert string in SoundEffect.cpp; may be an inlined callee
+0x1409724d0	glaiel::Renderer::init	from assert string in Renderer.cpp; may be an inlined callee
+0x140973220	glaiel::Renderer::get_local_bounds_of_child	from assert string in Renderer.cpp; may be an inlined callee
+0x140973390	glaiel::Renderer::get_local_position_of_child	from assert string in Renderer.cpp; may be an inlined callee
+0x140973500	glaiel::Renderer::mouse_in_bounds_of_child	from assert string in Renderer.cpp; may be an inlined callee
+0x140973850	glaiel::MenuPanel::init	from assert string in MenuPanel.cpp; may be an inlined callee
+0x140974990	glaiel::MenuPanel::register_toggle	from assert string in MenuPanel.cpp; may be an inlined callee
+0x140974b50	glaiel::MenuPanel::register_selector	from assert string in MenuPanel.cpp; may be an inlined callee
+0x1409768e0	glaiel::Button::locate_camera	from assert string in Button.cpp; may be an inlined callee
+0x140984500	glaiel::RendererBase::init	from assert string in RendererBase.cpp; may be an inlined callee
+0x14098d470	glaiel::swf::DynamicTextBox::process_command	from assert string in TextBox.cpp; may be an inlined callee
+0x14098ff30	glaiel::swf::DisplayObjectContainer::addChild	from assert string in DisplayObjectContainer.cpp; may be an inlined callee
+0x140991930	glaiel::swf::DisplayObjectContainer::SetVariable	from assert string in DisplayObjectContainer.cpp; may be an inlined callee
+0x1409a7890	glaiel::ApplicationBase::initSystems	from assert string in Application.cpp; may be an inlined callee
+0x1409a83e0	glaiel::ApplicationBase::initGraphics	from assert string in Application.cpp; may be an inlined callee
+0x1409a9110	glaiel::ApplicationBase::RefreshWindow	from assert string in Application.cpp; may be an inlined callee
+0x1409ab0c0	glaiel::ApplicationBase::ProcessCmds	from assert string in Application.cpp; may be an inlined callee
+0x1409abe80	glaiel::ApplicationBase::appmain	from assert string in Application.cpp; may be an inlined callee
+0x1409adf40	glaiel::ApplicationBase::load_swf	from assert string in Application.cpp; may be an inlined callee
+0x1409ae5d0	glaiel::ApplicationBase::process_animation_merges	from assert string; may be an inlined callee
+0x1409b0a40	glaiel::TempHideMouseCursor	from assert string in Cursor.cpp; may be an inlined callee
+0x1409b31c0	glaiel::ByteStream::skip	from assert string in ByteStream.cpp; may be an inlined callee
+0x1409b3260	glaiel::ByteStream::Compress_LZ4	from assert string in ByteStream.cpp; may be an inlined callee
+0x1409b3420	glaiel::ByteStream::Decompress_LZ4	from assert string in ByteStream.cpp; may be an inlined callee
+0x1409b5000	glaiel::Param::subtract	from assert string in ScriptBindings.cpp; may be an inlined callee
+0x1409b5310	glaiel::Param::multiply	from assert string in ScriptBindings.cpp; may be an inlined callee
+0x1409b5620	glaiel::Param::divide	from assert string in ScriptBindings.cpp; may be an inlined callee
+0x1409b5940	glaiel::Param::mod	from assert string in ScriptBindings.cpp; may be an inlined callee
+0x1409b9700	glaiel::decode_vec	from assert string in Particles.cpp; may be an inlined callee
+0x1409b9a60	glaiel::decode_aabb	from assert string in Particles.cpp; may be an inlined callee
+0x1409bb580	glaiel::decode	from assert string in Particles.cpp; may be an inlined callee
+0x1409c7290	glaiel::Color::Color	from assert string in Color.cpp; may be an inlined callee
+0x1409caa10	glaiel::Director::DestroyScene	from assert string in Director.cpp; may be an inlined callee
+0x140a02a30	glaiel::SQLSaveFile::DoError	from assert string in SQLSaveFile.cpp; may be an inlined callee
+0x140a02be0	glaiel::SQLSaveFile::SQL	from assert string in SQLSaveFile.cpp; may be an inlined callee
+0x140a03850	glaiel::SQLSaveFile::EndSave	from assert string in SQLSaveFile.cpp; may be an inlined callee
+0x140a05f30	glaiel::swf::SWF::load	from assert string in swf.cpp; may be an inlined callee
+0x140a06630	glaiel::SteamAPI::init	from assert string in SteamStuff.cpp; may be an inlined callee
+0x140a105c0	glaiel::MultiLayerMusicPlayer::Layer::InitStream	from assert string in MultiLayerMusicPlayer.cpp; may be an inlined callee
+0x140a1a930	glaiel::swf::BitmapFillAtlas::fit_texture	from assert string in BitmapFillAtlas.cpp; may be an inlined callee
+0x140a1ad20	glaiel::swf::BitmapFillAtlas::AddLayer	from assert string in BitmapFillAtlas.cpp; may be an inlined callee
+0x140a1afa0	glaiel::swf::BitmapFillAtlas::LoadNeededTextures	from assert string; may be an inlined callee
+0x140a1cc40	glaiel::swf::BitmapFillAtlas::GenerateAllTextures	from assert string in BitmapFillAtlas.cpp; may be an inlined callee
+0x140a1e8f0	glaiel::swf::GradientAtlas::LoadTexture	from assert string in GradientAtlas.cpp; may be an inlined callee
+0x140a1f1a0	glaiel::RenderTarget::attach_texture	from assert string in RenderTarget.cpp; may be an inlined callee
+0x140a1f9d0	glaiel::RenderTarget::blit_with_shader	from assert string in RenderTarget.cpp; may be an inlined callee
+0x140a21060	glaiel::InputCore::disconnect_controller	from assert string in InputCore.cpp; may be an inlined callee
+0x140a21380	glaiel::InputCore::OnSystemEvent	from assert string in InputCore.cpp; may be an inlined callee
+0x140a22c30	glaiel::swf::SWFTag::createTag	from assert string in SWFTag.cpp; may be an inlined callee
+0x140a23ba0	glaiel::swf::Tesselator::tesselate	from assert string in Tesselator.cpp; may be an inlined callee
+0x140a29c60	glaiel::StencilStack::BeginStencilRender_Skippable	from assert string in StencilStack.cpp; may be an inlined callee
+0x140a29f90	glaiel::StencilStack::BeginStencilRender_IncrementMode	from assert string in StencilStack.cpp; may be an inlined callee
+0x140a3edb0	glaiel::swf::DefineFont::decode	from assert string in DefineFont.cpp; may be an inlined callee
+0x140a409c0	glaiel::swf::DoABC::decode	from assert string in DoABC.cpp; may be an inlined callee
+0x140a419c0	glaiel::swf::DoABC::initFrameActions	from assert string in DoABC.cpp; may be an inlined callee
+0x140a48250	glaiel::swf::DoAction::simpleParse	from assert string in DoAction.cpp; may be an inlined callee
+0x140a4b380	glaiel::SetUNKNOWN	from assert string in Shader.cpp; may be an inlined callee
+0x140a4b500	glaiel::Shader::compile	from assert string in Shader.cpp; may be an inlined callee
+0x140a64570	glaiel::MondoBufferPool_::Load	from assert string in MondoBuffer.cpp; may be an inlined callee
+0x140b47430	glaiel::SoundStream::QueueSongChunk	from assert string in SoundStream.cpp; may be an inlined callee
+0x140b6b160	glaiel::swf::PlaceObject::decode	from assert string in ControlTags.cpp; may be an inlined callee
+0x140b6b760	glaiel::swf::PlaceObject::decode3	from assert string in ControlTags.cpp; may be an inlined callee
+0x140b6d2f0	glaiel::swf::DefineBitsJPEG::decode	from assert string in DefineBits.cpp; may be an inlined callee
+0x140b75530	glaiel::swf::AVM2Bytecode::RunObjectScript	from assert string in AVM2Bytecode.cpp; may be an inlined callee
+0x140b87990	glaiel::swf::avm2_instruction::load	from assert string in AVM2Opcode.cpp; may be an inlined callee
