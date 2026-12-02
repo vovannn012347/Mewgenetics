@@ -28,8 +28,8 @@
 0x1407b9dd0	GameData_GetBodyPartDef	(dataRoot, u64 key = (partId << 32) | partType) -> part definition node. partType 10 = fur/texture
 0x140231df0	Unlocks_IsAbilityUnlocked	(save+0x38, GameString* id) -> bool
 0x140231eb0	Unlocks_IsPassiveUnlocked	(save+0x38, GameString* id) -> bool
-0x140947090	Ability_GetBaseName	(out, GameString* id, int mode) -> out: strips the upgrade-level suffix (e.g. "Cleave2" -> "Cleave")
-0x1407aee60	Ability_SameBaseName	(GameString* a, GameString* b) -> bool: compares base names, ignoring upgrade level
+0x140947090	Ability_ParseNameLevel	(AbilityNameLevel* out, GameString* id, int defaultLevel) -> out: splits a trailing level number off the id ("Cleave2" -> {"Cleave", 2}); defaultLevel when there is no number. out = {GameString base; int level} (0x28 bytes)
+0x1407aee60	Ability_SameBaseName	(GameString* a, GameString* b) -> bool: compares the names without their level numbers
 # ---- CatData creation and breeding ----
 0x14005d660	CatData_Construct	(CatData*): constructor for a zeroed 0xC58-byte block
 0x1400d6980	CatDatabase_GetCat	(db, u64 catId) -> CatData*
